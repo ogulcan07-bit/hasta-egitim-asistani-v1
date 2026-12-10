@@ -39,7 +39,9 @@ void main(){
  vec3 teal=vec3(.184,.620,.541),nane=vec3(.498,.839,.765),altin=vec3(.878,.698,.353);
  /* koyu (gece) hâli */
  vec3 gece=vec3(.047,.074,.112);
- vec3 kc=mix(gece,teal*.50,smoothstep(.40,.90,f)*.85);
+ /* dar (dikey) ekranda yazı tüm genişliği kaplar: renkler biraz daha canlı, sol kararma ve kenar gölgesi azalır */
+ float por=smoothstep(1.,.65,r.x/r.y);
+ vec3 kc=mix(gece,teal*mix(.50,.62,por),smoothstep(mix(.40,.34,por),.90,f)*mix(.85,.95,por));
  kc+=nane*.20*pow(clamp(w.x,0.,1.),4.)*ipek;
  kc+=altin*.24*smoothstep(.60,.95,w.y)*ipek;
  /* açık (krem) hâli: çok yumuşak renk akışı */
@@ -61,8 +63,8 @@ void main(){
  c=mix(gece*.55,c,mix(1.,smoothstep(R,R-.38,L0),kdy));
  c+=mix(nane,altin,.35)*exp(-pow((L0-R)*13.,2.))*.42*(1.-acl*acl)*kdy;
  /* kadran bölümünde metin tarafı (sol) koyu kalsın; kenarlar hafif kararır */
- c*=mix(1.,mix(.55,1.,smoothstep(.05,.75,uv.x)),hb*kdy);
- c*=1.-.35*kdy*pow(length(uv-.5)*1.15,2.);
+ c*=mix(1.,mix(.55,1.,smoothstep(.05,.75,uv.x)),hb*kdy*(1.-por));
+ c*=1.-.35*(1.-por*.55)*kdy*pow(length(uv-.5)*1.15,2.);
  c+=(h(gl_FragCoord.xy+fract(t)*91.)-.5)*mix(.010,.022,kdy); /* ince film greni */
  gl_FragColor=vec4(c,1.);
 }`;
