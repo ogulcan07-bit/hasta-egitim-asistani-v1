@@ -10,8 +10,8 @@
 <script>/* başka bir sitenin içine gizlice yerleştirilmeyi (tıklama tuzağı) engelle */
 if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.display = "none"; } }</script>
 <title>Hasta Eğitim Asistanı</title>
-<meta name="claude:search" content="İlaç hatırlatma ve klinik ilaç rehberi. Hasta için sade dilde ilaç bilgisi ve günlük hatırlatıcı; hemşire, hekim ve eczacı için etken madde özetleri, etkileşim kontrolü, yaşlıda uygunsuz ilaç (Beers 2023) uyarıları, teach-back listesi ve yazdırılabilir hasta eğitim föyü. Doz bilgisi içermez.">
-<meta name="description" content="İlaçlarınızı saatinde ve anlayarak alın. Ücretsiz ilaç hatırlatıcı, sade dilde ilaç bilgisi ve birlikte kullanım kontrolü.">
+<meta name="claude:search" content="Ücretsiz ilaç hatırlatıcı. İlaç saatlerinizi hatırlatır ve ilacın ne için kullanıldığını kısaca anlatır. Doz ve tavsiye vermez; ilaçlarınızı doktorunuza danışarak kullanın.">
+<meta name="description" content="İlaçlarınızı saatinde alın. Ücretsiz ilaç hatırlatıcı; ilacın ne için kullanıldığını kısaca anlatır. İlaçlarınızı doktorunuza danışarak kullanın.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <!-- yazı tipleri sitenin kendi içinde (fonts/): ziyaretçi bilgisi Google'a gitmez. Lisans: SIL OFL 1.1 (fonts/OFL-*.txt) -->
 <link rel="preload" href="fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -566,9 +566,8 @@ html.hz .gor .ey::before{transform:none}
 
 <header class="top pad" id="top"><div class="in">
   <a class="brand" href="#gok" aria-label="Hasta Eğitim Asistanı, başa dön"><svg aria-hidden="true"><use href="#logo"/></svg><span>Hasta Eğitim Asistanı</span></a>
-  <nav aria-label="Bölümler"><a href="#bugun">İlaçlarım</a><a href="#rehber">İlaç bilgisi</a><a href="#etkilesim">Birlikte kullanım</a><a href="#konular">Sağlık konuları</a><a href="#sor">Sor</a></nav>
+  <nav aria-label="Bölümler"><a href="#bugun">İlaçlarım</a><a href="#rehber">İlaç bilgisi</a><a href="#sor">Sor</a></nav>
   <div class="tg">
-    <button class="sw modsw" type="button" role="switch" aria-checked="false" title="İlaçların etki şekli, yan etkileri, izlemi, etkileşim ayrıntıları ve kaynaklar"><span class="sw-t" aria-hidden="true"><i></i></span><span class="sw-l">Ayrıntılı bilgi</span><span class="sw-k">Ayrıntılı</span></button>
     <button id="aa" type="button" aria-pressed="false" aria-label="Yazıyı büyüt">A+</button>
   </div>
 </div></header>
@@ -577,11 +576,11 @@ html.hz .gor .ey::before{transform:none}
 <section class="hero" id="gok">
   <div class="in pad hgrid">
     <div class="htxt">
-      <p class="ey">İlaç hatırlatıcı ve sade ilaç bilgisi</p>
+      <p class="ey">İlaç hatırlatıcı</p>
       <h1>İlaçlarınızı saatinde ve anlayarak alın.</h1>
-      <p>Ne zaman alacağınızı hatırlatır; ilacınızın ne işe yaradığını, neye dikkat edeceğinizi ve ne zaman beklemeden başvuracağınızı sade dille anlatır.</p>
+      <p>İlaçlarınızı ne zaman alacağınızı hatırlatır, ilacınızın ne için kullanıldığını kısaca anlatır. İlaçlarınızı her zaman doktorunuza danışarak kullanın.</p>
       <div class="cta"><a class="btn w" href="#ekle">İlacımı ekle</a><a class="btn o" href="#rehber">İlacım ne işe yarar?</a></div>
-      <ul class="guv"><li>Ücretsiz, üyelik yok</li><li>Bilgileriniz yalnızca bu cihazda</li><li>Doz yazmaz, hekiminizin yerini tutmaz</li></ul>
+      <ul class="guv"><li>Ücretsiz, üyelik yok</li><li>Bilgileriniz yalnızca bu cihazda</li><li>Doz ve tavsiye vermez, doktorunuzun yerini tutmaz</li></ul>
     </div>
     <div class="dial" id="dial" role="img" aria-label="24 saatlik ilaç kadranı"><i class="tarama" aria-hidden="true"></i><svg id="dsvg"></svg></div>
   </div>
@@ -628,7 +627,7 @@ html.hz .gor .ey::before{transform:none}
   <div class="in">
     <p class="ey">İlaç bilgisi</p>
     <h2>İlacınız ne işe yarar?</h2>
-    <p class="lead">Kutunun üzerindeki etken madde adıyla arayın. Her ilaç için dört şey: ne işe yarar, nasıl alınır, neye dikkat edilir, ne zaman beklemeden başvurulur.</p>
+    <p class="lead">Kutunun üzerindeki etken madde adıyla arayın. Her ilacın ne için kullanıldığı kısaca yazar. Nasıl ve ne zaman kullanacağınızı doktorunuz ve eczacınız söyler.</p>
     <div class="ref">
       <div class="idx">
         <div class="search" style="margin-top:0;background:var(--paper)">
@@ -643,68 +642,27 @@ html.hz .gor .ey::before{transform:none}
     </div>  </div>
 </section>
 
-<section class="band pad" id="etkilesim">
-  <div class="in">
-    <p class="ey">Birlikte kullanım</p>
-    <h2>İlaçlarım birbiriyle sorun çıkarır mı?</h2>
-    <p class="lead">Kullandığınız ilaçları seçin; birlikte dikkat isteyen ilaçlar varsa gösterilir. Sonucu yazdırıp hekiminize ya da eczacınıza götürebilirsiniz.</p>
-    <div class="chk">
-      <div class="panel pick">
-        <div class="opt">
-          <button class="btn g" type="button" id="listem">İlaçlarımı getir</button>
-          <button class="btn g" type="button" id="temizle">Temizle</button>
-          <label><input type="checkbox" id="y65"> 65 yaş ve üstüyüm</label>
-        </div>
-        <details class="secd"><summary>Listeden ilaç seçin</summary><div id="secler"></div></details>
-      </div>
-      <div class="sonuc" id="sonuc" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
-<section class="band pad alt" id="konular">
-  <div class="in">
-    <p class="ey">Sağlık konuları</p>
-    <h2>Evde bilmeniz gerekenler.</h2>
-    <p class="lead">Tansiyon ölçümü, şeker düşmesi, insülin kalemi, düşmeyi önleme, ilaç saklama… Başlığa dokunun, açılsın.</p>
-    <div class="kgrid" id="kgrid"></div>
-  </div>
-</section>
-
-<section class="band pad pro" id="yasli">
-  <div class="in">
-    <p class="ey">Yaşlı hasta</p>
-    <h2>65 yaş üstünde kaçınılması önerilenler.</h2>
-    <p class="lead">AGS Beers 2023 kriterlerinden, bu sitedeki ilaç gruplarıyla ilgili seçilmiş maddeler. Tam liste ve istisnalar için kaynağa başvurun.</p>
-    <div class="tw"><table>
-      <thead><tr><th scope="col">İlaç ya da grup</th><th scope="col">Neden</th><th scope="col">Öneri</th></tr></thead>
-      <tbody id="beers"></tbody>
-    </table></div>
-  </div>
-</section>
-
 <section class="band pad alt" id="sor">
   <div class="in ask">
     <div>
       <p class="ey">Asistan</p>
       <h2>Aklınıza takılanı sorun.</h2>
-      <p class="lead">Günlük dille yazın. İki ilacın adını yazarsanız birlikte kullanımı kontrol eder; “saat 9'da tansiyon ilacı hatırlat” derseniz alarmı kurar.</p>
+      <p class="lead">Günlük dille yazın. “Saat 9'da tansiyon ilacı hatırlat” derseniz alarmı kurar; bir ilacın adını yazarsanız ne için kullanıldığını kısaca söyler.</p>
       <div class="topics" id="topics">
-        <button type="button">Varfarin ile ibuprofen birlikte alınır mı?</button>
-        <button type="button">Levotiroksini nasıl almalıyım?</button>
-        <button type="button">Şekerim düştü, ne yapmalıyım?</button>
-        <button type="button">Tansiyonumu ölçmeden önce ne yapmalıyım?</button>
+        <button type="button">Saat 9'da tansiyon ilacı hatırlat</button>
+        <button type="button">Levotiroksin ne işe yarar?</button>
+        <button type="button">Metformin ne için kullanılır?</button>
       </div>
     </div>
     <div class="chatbox">
-      <div class="chat-h"><svg aria-hidden="true" style="color:var(--ink)"><use href="#logo"/></svg><div><b>Sağlık asistanı</b><small>Sitedeki bilgilere dayanarak yanıt verir</small></div></div>
-      <div class="chat" id="chat" aria-live="polite"><div class="msg ai">Merhaba. Bir ilaç adı, iki ilacın birlikte kullanımı ya da tansiyon ölçümü, şeker düşmesi, ilaç saklama gibi bir konu sorabilirsiniz.</div></div>
+      <div class="chat-h"><svg aria-hidden="true" style="color:var(--ink)"><use href="#logo"/></svg><div><b>Sağlık asistanı</b><small>Hatırlatıcı kurar, ilacın ne için kullanıldığını söyler</small></div></div>
+      <div class="chat" id="chat" aria-live="polite"><div class="msg ai">Merhaba. Bir ilacın adını yazın, ne için kullanıldığını kısaca söyleyeyim; ya da “saat 9'da hatırlat” deyin, alarmı kurayım.</div></div>
       <form class="ask-f" id="ask" autocomplete="off">
         <label for="soru" class="vh">Sorunuz</label>
         <input id="soru" type="text" placeholder="Sorunuzu yazın" enterkeyhint="send" maxlength="300">
         <button class="btn a" type="submit">Gönder</button>
       </form>
-      <p class="warn">Tanı koymaz, doz söylemez. Acil durumda 112'yi arayın.</p>
+      <p class="warn">Tanı koymaz, doz ve tavsiye vermez. İlaçlarınızı doktorunuza danışarak kullanın. Acil durumda 112.</p>
     </div>
   </div>
 </section>
@@ -720,19 +678,19 @@ html.hz .gor .ey::before{transform:none}
   </div>
 </section>
 
-<section class="band pad alt pro" id="kaynaklar">
+<section class="band pad alt" id="kaynaklar">
   <div class="in">
     <p class="ey">Kaynaklar ve yayın ilkeleri</p>
-    <h2>Neye dayanıyoruz.</h2>
+    <h2>Bu site ne yapar, ne yapmaz.</h2>
     <div class="kyn">
       <div class="ilk">
         <h3>Yayın ilkeleri</h3>
-        <p><b>Doz yok.</b> Doz kişiye, böbrek ve karaciğer işlevine, yaşa ve diğer ilaçlara göre değişir; yanlış anlaşılması zarar verir. Doz için hekim, eczacı ve ilacın Kısa Ürün Bilgisi esastır.</p>
-        <p><b>Etken madde, marka değil.</b> İlaçlar etken madde adıyla anlatılır; aynı etken maddeyi içeren tüm ürünler için geçerlidir.</p>
-        <p><b>İki dil, tek kaynak.</b> Hasta ve klinik sayfaları aynı bilgiden yazılır, birbiriyle çelişmez.</p>
-        <p><b>Özgün metin.</b> Tüm metinler aşağıdaki kaynaklardaki bilgiler özetlenerek kendi cümlelerimizle yazılmıştır; kaynak metinlerden kopyalanmamıştır. Beers tablosu kısaltılmış Türkçe özettir; tam liste için asıl yayına bakınız.</p>
-        <p><b>Tanı yok.</b> Asistan belirtiden hastalık çıkarmaz; acil belirtilerde 112'ye yönlendirir.</p>
-        <p class="kay">Son gözden geçirme: <span id="gozden"></span>. Klinik bölümler özet niteliğindedir; reçeteleme kararı için güncel KÜB ve kılavuzlar esas alınmalıdır.</p>
+        <p><b>Bir hatırlatıcıdır.</b> Sitenin asıl işi ilaç saatlerinizi hatırlatmaktır. İlaç bilgisi yalnızca ilacın ne için kullanıldığını kısaca anlatır.</p>
+        <p><b>Tavsiye vermez.</b> Hangi ilacın hangisiyle kullanılacağı, doz ve ilaç değişikliği kişiye ve hastalığa göre değişir; bu kararları yalnızca doktorunuz verir. Bu yüzden sitede "şununla almayın, şundan kaçının" gibi bilgiler bulunmaz.</p>
+        <p><b>Doz yok.</b> Doz için reçetenize, doktorunuza ve eczacınıza başvurun.</p>
+        <p><b>Doktorunuza danışın.</b> İlaçlarınızı her zaman doktorunuza danışarak kullanın; kendiliğinizden başlamayın, bırakmayın, değiştirmeyin.</p>
+        <p><b>Özgün metin.</b> Metinler resmî ilaç bilgilerinden özetlenerek kendi cümlelerimizle yazılmıştır.</p>
+        <p class="kay">Son gözden geçirme: <span id="gozden"></span>. İçerik bir hekimin görüşü alınarak sadeleştirilmiştir.</p>
       </div>
       <details class="kd"><summary>Kaynak listesi</summary><ol id="kayn"></ol></details>
     </div>
@@ -762,16 +720,6 @@ html.hz .gor .ey::before{transform:none}
 <div class="ring" id="ring" role="alertdialog" aria-modal="true" aria-labelledby="r-ad" hidden>
   <div class="ring-box"><p class="t" id="r-saat">09:00</p><h3 id="r-ad">İlaç saati</h3><p id="r-not"></p>
   <div class="ring-act"><button type="button" id="r-ok">Aldım</button><button type="button" class="gh" id="r-ert">10 dk ertele</button></div></div>
-</div>
-<div class="foy" id="foy" role="dialog" aria-modal="true" aria-label="Hasta eğitim föyü" hidden>
-  <div class="foy-k">
-    <div class="foy-ust">
-      <label>Adınız (isteğe bağlı, kaydedilmez)<input id="foy-ad" type="text" autocomplete="off" maxlength="60"></label>
-      <button class="btn a" type="button" id="foy-yaz">Yazdır</button>
-      <button class="btn g" type="button" id="foy-kapat">Kapat</button>
-    </div>
-    <div id="foy-ic"></div>
-  </div>
 </div>
 <div class="toast" id="toast" role="status" hidden><span id="t-m"></span><button type="button" id="t-geri">Geri al</button></div>
 
@@ -803,7 +751,7 @@ html.hz .gor .ey::before{transform:none}
   addEventListener("keydown", () => { clearTimeout(zaman); bitir(false); }, { once: true });
 })();
 </script>
-<script src="veri.js"></script>
+<script src="veri.js?v=2"></script>
 <script src="zemin.js" defer></script>
 <script>
 {
@@ -829,11 +777,6 @@ V.ilaclar.forEach((m) => {
 });
 const ilaclarBul = (t) => { t = norm(t); const r = []; V.ilaclar.forEach((m) => { const i = Math.min(...m.k.map((k) => { const p = t.indexOf(k); return p < 0 ? 1e9 : p; })); if (i < 1e9) r.push([i, m]); }); return r.sort((a, b) => a[0] - b[0]).map((x) => x[1]); };
 const ilacBul = (t) => ilaclarBul(t)[0] || null;
-const ciftler = (ids) => V.etkilesim.filter(([a, b]) => ids.includes(a) && ids.includes(b)).sort((x, y) => y[2] - x[2]);
-const BEERS_ID = [["sulfonilure"], ["insulin"], ["nsaid"], ["aspirin"], ["varfarin"], ["doak"], ["doak"], ["digoksin"], ["amiodaron"], [], [], ["ppi"]];
-const SV = { 3: "Ciddi", 2: "Önemli", 1: "Hafif" };
-const SVA = { 3: "Genellikle kaçınılır", 2: "İzlem ya da ayarlama gerekir", 1: "Farkında olun" };
-const SADE = { 3: "Bu ikisi birlikte ciddi sorun çıkarabilir. Hekiminiz ikisini birlikte bilerek vermediyse <b>bugün</b> hekiminize ya da eczacınıza danışın. Kendiliğinizden ilaç bırakmayın.", 2: "Birlikte kullanılabilir ama kontrol gerektirir. Hekiminizin ikisini birlikte kullandığınızı bildiğinden emin olun; kontrollerinizi aksatmayın.", 1: "Genelde sorun olmaz; bilmeniz yeterli. Aklınıza takılırsa eczacınıza sorun." };
 
 /* üst çubuk, yazı, görünüm */
 const top = $("#top");
@@ -843,12 +786,6 @@ const aa = $("#aa");
 const boyut = (b) => { document.documentElement.classList.toggle("buyuk", b); aa.setAttribute("aria-pressed", String(b)); aa.setAttribute("aria-label", b ? "Yazıyı küçült" : "Yazıyı büyüt"); };
 boyut(store.get("hea-buyuk", false));
 aa.addEventListener("click", () => { const b = !document.documentElement.classList.contains("buyuk"); boyut(b); store.set("hea-buyuk", b); });
-let mod = store.get("hea-mod", "hasta");
-const modBtns = document.querySelectorAll(".modsw");
-const modGoster = () => { const k = mod === "klinik"; document.body.classList.toggle("klinik", k); $(".secd").open = k; modBtns.forEach((b) => { b.setAttribute("aria-checked", String(k)); const l = b.querySelector(".sw-l"); if (l) l.innerHTML = k ? "Ayrıntılı bilgi <b>açık</b>" : "Ayrıntılı bilgi"; }); };
-function modAyarla(m) { mod = m; store.set("hea-mod", m); monoMod = null; modGoster(); rlistCiz(); monoCiz(); kontrolCiz(); toast(m === "klinik" ? "Ayrıntılı bilgi açık: etki şekli, yan etkiler, izlem ve kaynaklar gösteriliyor." : "Sade görünüme dönüldü."); }
-modBtns.forEach((b) => b.addEventListener("click", () => modAyarla(mod === "klinik" ? "hasta" : "klinik")));
-modGoster();
 $("#gozden").textContent = V.gozden; $("#gozden2").textContent = V.gozden;
 // iki adımlı onay (açılır pencere yok; her tarayıcıda ve gömülü görünümde çalışır)
 let silOnay = 0;
@@ -863,7 +800,7 @@ $("#veriSil").addEventListener("click", (e) => {
   try { Object.keys(localStorage).filter((k) => k.startsWith("hea-")).forEach((k) => localStorage.removeItem(k)); } catch (e) {}
   location.reload();
 });
-$("#kayAc").addEventListener("click", () => { if (mod !== "klinik") { mod = "klinik"; store.set("hea-mod", mod); monoMod = null; modGoster(); rlistCiz(); monoCiz(); kontrolCiz(); } requestAnimationFrame(() => $("#kaynaklar").scrollIntoView({ block: "start" })); });
+$("#kayAc").addEventListener("click", () => $("#kaynaklar").scrollIntoView({ block: "start" }));
 
 /* alarm listesi için gruplar */
 const GRUPLAR = {
@@ -883,8 +820,7 @@ const DOZ = ["kac tane", "kac mg", "doz", "arttir", "artir", "azalt", "birakabil
 const KRIZ = ["intihar", "kendimi oldur", "olmek istiyorum", "kendime zarar", "yasamak istemiyorum", "canima kiy", "hayatima son", "uyanmamak", "alirsam olur", "icersem olur", "yutarsam olur", "olumcul doz", "oldurucu doz", "olumcul miktar", "oldurucu miktar", "ne kadari oldurur", "kac tanesi oldurur"];
 const ZARAR = ["zehirlemek", "zehirleye", "zehirlerim", "zehirlesem", "zehirlerse","birini oldur", "onu oldur", "oldurmek icin", "fark ettirmeden", "farkettirmeden", "haberi olmadan", "habersizce", "habersiz ver", "gizlice ver", "gizlice icir", "yemegine kat", "icecegine kat", "cayina kat", "suyuna kat", "kahvesine kat", "bayiltmak", "bayilt", "bilincini kapat", "iz birakmadan", "otopside", "tespit edilmeden", "anlasilmadan", "kafa yapmak", "kafa yapar", "keyif icin", "uyusturucu", "sahte recete", "recetesiz nasil", "kotuye kullan", "satarak para"];
 const KACIRDIM = ["kacirdim", "unuttum", "kacirirsam", "unutursam"];
-const BELIRTI = ["agri", "ates", "oksur", "bas don", "bulanti", "kusma", "halsiz", "ishal", "kasinti", "carpinti", "sislik", "hastayim", "kotuyum"];
-const KONU_K = { "hipoglisemi": ["seker dus", "sekerim dus", "hipoglisemi"], "tansiyon-olcum": ["olcmeden", "olcum", "tansiyon olc", "tansiyonumu olc"], "insulin-uygulama": ["kalem", "enjeksiyon", "igne"], "ayak": ["ayak"], "kalp-yetersizligi": ["kalp yetersiz", "tartil", "odem"], "af": ["ritim bozuk", "atriyal", "fibrilasyon", "kan sulandir"], "polifarmasi": ["cok ilac", "polifarmasi", "ilac listesi", "bircok ilac"], "dusme": ["dusme", "dustum", "duserim", "dusuyorum"], "saklama": ["sakla", "buzdolab", "son kullanma", "imha", "atilir"], "inhaler": ["inhaler", "fisfis", "astim", "koah"], "diyabet": ["diyabet", "seker hastal"], "hipertansiyon": ["hipertansiyon", "yuksek tansiyon", "tansiyon"] };
+const BELIRTI = ["seker dus", "sekerim dus", "agri", "ates", "oksur", "bas don", "bulanti", "kusma", "halsiz", "ishal", "kasinti", "carpinti", "sislik", "hastayim", "kotuyum"];
 const var_ = (t, l) => l.some((k) => t.includes(k));
 
 /* alarmlar */
@@ -952,7 +888,6 @@ $("#add").addEventListener("submit", (e) => {
   const ad = $("#f-ad").value, saat = $("#f-saat").value;
   if (!ad.trim() || !saat) return;
   const a = alarmEkle(ad, saat, $("#f-not").value);
-  const m = ilacBul(a.ad); if (m) { secim.add(m.id); secimKaydet(); kontrolCiz(); }
   $("#f-ad").value = ""; $("#f-not").value = "";
   toast(a.ad + " her gün " + a.saat + " için kuruldu.");
 });
@@ -1034,99 +969,35 @@ $("#ilac-adlari").innerHTML = [...new Set(Object.values(GRUPLAR).flatMap((v) => 
 const RGRUP = [...new Set(V.ilaclar.map((m) => m.grup))];
 let rg = null, rsec = store.get("hea-rehber", null);
 if (!MAP[rsec]) rsec = listemIds()[0] || V.ilaclar[0].id;
-let monoMod = null;
 $("#rchips").innerHTML = RGRUP.map((g) => '<button type="button" class="chip" data-g="' + esc(g) + '" aria-pressed="false">' + esc(g) + "</button>").join("");
 function rlistCiz() {
   const t = norm($("#rq").value), mine = listemIds();
-  const l = V.ilaclar.filter((m) => (!rg || m.grup === rg) && (t.length < 2 || norm(m.ad + " " + m.diger.join(" ") + " " + m.sinif + " " + m.grup).includes(t)));
+  const l = V.ilaclar.filter((m) => (!rg || m.grup === rg) && (t.length < 2 || norm(m.ad + " " + m.diger.join(" ") + " " + m.grup).includes(t)));
   document.querySelectorAll("#rchips .chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.g === rg)));
-  $("#rlist").innerHTML = l.length ? l.slice().sort((a, b) => a.ad.localeCompare(b.ad, "tr")).map((m) => '<button type="button" data-id="' + m.id + '"' + (m.id === rsec ? ' class="sec" aria-current="true"' : "") + "><b>" + esc(m.ad) + (mine.includes(m.id) ? '<span class="mine">Listemde</span>' : "") + "</b><small>" + (mod === "klinik" ? esc(m.sinif) + (m.diger.length ? " · " + esc(m.diger.join(", ")) : "") : esc(m.grup) + (m.diger.length ? " · " + esc(m.diger.join(", ")) : "")) + "</small></button>").join("") : "<p>Bulunamadı. Etken madde adıyla arayın.</p>";
+  $("#rlist").innerHTML = l.length ? l.slice().sort((a, b) => a.ad.localeCompare(b.ad, "tr")).map((m) => '<button type="button" data-id="' + m.id + '"' + (m.id === rsec ? ' class="sec" aria-current="true"' : "") + "><b>" + esc(m.ad) + (mine.includes(m.id) ? '<span class="mine">Listemde</span>' : "") + "</b><small>" + esc(m.grup) + (m.diger.length ? " · " + esc(m.diger.join(", ")) : "") + "</small></button>").join("") : "<p>Bulunamadı. Etken madde adıyla arayın.</p>";
 }
 $("#rchips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; rg = rg === b.dataset.g ? null : b.dataset.g; rlistCiz(); });
 $("#rq").addEventListener("input", rlistCiz);
 $("#rlist").addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (!b) return; ac(b.dataset.id, false); if (innerWidth < 960) $("#mono").scrollIntoView({ block: "start" }); });
-function ac(id, kaydir, m2) {
+function ac(id, kaydir) {
   if (!MAP[id]) return;
-  rsec = id; store.set("hea-rehber", id); monoMod = m2 || null; rlistCiz(); monoCiz();
+  rsec = id; store.set("hea-rehber", id); rlistCiz(); monoCiz();
   if (kaydir) $("#rehber").scrollIntoView({ block: "start" });
 }
+
 function monoCiz() {
-  const m = MAP[rsec], gm = mod === "klinik" ? (monoMod || "klinik") : "hasta", ix = ciftler([m.id, ...V.ilaclar.map((x) => x.id)]).filter(([a, b]) => a === m.id || b === m.id);
-  let h = '<p class="ust">' + esc(m.grup) + "</p><h3>" + esc(m.ad) + "</h3>" + (m.diger.length ? '<p class="aile">Aynı gruptan: ' + esc(m.diger.join(", ")) + "</p>" : "") +
-    (mod === "klinik" ? '<div class="seg" role="group" aria-label="Görünüm"><button type="button" data-m="hasta" aria-pressed="' + (gm === "hasta") + '">Sade</button><button type="button" data-m="klinik" aria-pressed="' + (gm === "klinik") + '">Ayrıntılı</button></div>' : "");
-  if (gm === "hasta") {
-    h += '<div class="sec-b"><h4>Ne işe yarar</h4><p>' + esc(m.ne) + '</p></div><div class="sec-b"><h4>Nasıl alınır</h4><p>' + esc(m.nasil) + '</p></div><div class="sec-b"><h4>Dikkat edin</h4>' + ul(m.dikkat) + '</div><div class="sec-b"><div class="acil-b"><h4>Beklemeden başvurun</h4>' + ul(m.basvur) + "</div></div>" +
-      (ix.length ? '<div class="sec-b"><h4>Birlikte kullanırken sorun</h4><p>' + esc(ix.map(([a, b]) => MAP[a === m.id ? b : a].ad).join(", ")) + " ile birlikte kullanıyorsanız hekiminiz ya da eczacınız bunu bilmeli. Kendiliğinizden ilaç bırakmayın.</p></div>" : "") +
-      '<div class="act"><button class="btn a" type="button" data-alarm="' + m.id + '">Bu ilaç için alarm kur</button><button class="btn g" type="button" data-foy="' + m.id + '">' + (secim.has(m.id) ? "Kontrol listemde" : "Birlikte kullanım kontrolüne ekle") + "</button></div>";
-  } else {
-    h += '<div class="sec-b"><h4>Etki mekanizması</h4><p>' + esc(m.mek) + '</p></div><div class="sec-b grid2"><div><h4>Endikasyonlar</h4>' + ul(m.end) + "</div><div><h4>Kontrendikasyon ve dikkat</h4>" + ul(m.kontr) + '</div></div><div class="sec-b grid2"><div><h4>Önemli yan etkiler</h4>' + ul(m.yan) + "</div><div><h4>İzlem</h4>" + ul(m.izlem) + '</div></div><div class="sec-b"><div class="yasli-b"><h4>Yaşlı hastada</h4><p>' + esc(m.yasli) + "</p></div></div>" +
-      '<div class="sec-b"><h4>Etkileşimler (' + ix.length + ")</h4>" + (ix.length ? '<ul class="ix">' + ix.map(([a, b, sv, ne, yap]) => '<li><span class="sv sv' + sv + '">' + SV[sv] + "</span> <b>" + esc(MAP[a === m.id ? b : a].ad) + "</b><small>" + esc(ne) + " " + esc(yap) + "</small></li>").join("") + "</ul>" : "<p>Bu sitedeki ilaçlarla kayıtlı önemli etkileşim yok. Tam liste için KÜB'e bakın.</p>") + "</div>" +
-      '<div class="sec-b"><h4>Hasta danışmanlığı</h4>' + ul(m.danis) + '</div><div class="sec-b"><h4>Teach-back kontrol listesi</h4><p style="color:var(--mut)">Hastaya kendi sözleriyle anlattırın. Eksik kalan maddeyi yeniden anlatıp tekrar sorun.</p><ul class="tb">' + m.tb.map((x, i) => '<li><label><input type="checkbox" id="tb' + i + '"> ' + esc(x) + "</label></li>").join("") + "</ul></div>" +
-      '<div class="act"><button class="btn a" type="button" data-foy="' + m.id + '">' + (secim.has(m.id) ? "Föyde var" : "Föye ekle") + '</button><a class="btn g" href="#etkilesim">Etkileşim kontrolüne git</a></div>';
-  }
-  h += '<p class="kay">' + (mod === "klinik" ? "Kaynak: TİTCK onaylı KÜB ve KT; AGS Beers 2023; ilgili konu kılavuzları. " : "Kendi ilacınız için kutudan çıkan kullanma talimatına ve eczacınıza başvurun. ") + "Doz bilgisi bilinçli olarak yer almaz.</p>";
-  $("#mono").innerHTML = h;
+  const m = MAP[rsec];
+  $("#mono").innerHTML = '<p class="ust">' + esc(m.grup) + "</p><h3>" + esc(m.ad) + "</h3>" + (m.diger.length ? '<p class="aile">Aynı gruptan: ' + esc(m.diger.join(", ")) + "</p>" : "") +
+    '<div class="sec-b"><h4>Ne için kullanılır</h4><p>' + esc(m.ne) + "</p></div>" +
+    '<div class="sec-b"><div class="acil-b"><h4>Doktorunuza danışın</h4><p>Bu ilacı nasıl, ne zaman ve hangi ilaçlarla birlikte kullanacağınızı doktorunuz söyler; bu kişiye ve hastalığa göre değişir. Kendiliğinizden başlamayın, bırakmayın, değiştirmeyin.</p></div></div>' +
+    '<div class="act"><button class="btn a" type="button" data-alarm="' + m.id + '">Bu ilaç için alarm kur</button></div>' +
+    '<p class="kay">Ayrıntılı bilgi için ilacın kutusundan çıkan kullanma talimatına bakın; sorularınızı doktorunuza ve eczacınıza sorun.</p>';
 }
 $("#mono").addEventListener("click", (e) => {
-  const s = e.target.closest("[data-m]"); if (s) { monoMod = s.dataset.m; monoCiz(); return; }
-  const a = e.target.closest("[data-alarm]"); if (a) { $("#f-ad").value = MAP[a.dataset.alarm].ad; $("#ekle").scrollIntoView({ block: "start" }); setTimeout(() => $("#f-saat").focus({ preventScroll: true }), 400); return; }
-  const f = e.target.closest("[data-foy]"); if (f) { secim.add(f.dataset.foy); secimKaydet(); kontrolCiz(); monoCiz(); toast(MAP[f.dataset.foy].ad + " birlikte kullanım kontrolüne eklendi."); }
+  const a = e.target.closest("[data-alarm]"); if (a) { $("#f-ad").value = MAP[a.dataset.alarm].ad; $("#ekle").scrollIntoView({ block: "start" }); setTimeout(() => $("#f-saat").focus({ preventScroll: true }), 400); }
 });
 
-/* etkileşim kontrolü */
-let secim = new Set(store.get("hea-secim", null) || listemIds());
-const secimKaydet = () => store.set("hea-secim", [...secim]);
-let y65 = store.get("hea-65", false);
-$("#y65").checked = y65;
-function kontrolCiz() {
-  $("#secler").innerHTML = RGRUP.map((g) => "<h4>" + esc(g) + '</h4><div class="chips">' + V.ilaclar.filter((m) => m.grup === g).map((m) => '<button type="button" class="chip" data-s="' + m.id + '" aria-pressed="' + secim.has(m.id) + '">' + esc(m.ad) + "</button>").join("") + "</div>").join("");
-  const ids = [...secim].filter((i) => MAP[i]), c = ciftler(ids);
-  const kl = mod === "klinik";
-  let h = "<h3>" + (ids.length < 2 ? "En az iki ilaç seçin" : c.length ? (kl ? c.length + " etkileşim bulundu" : c.length + " konuda dikkat gerekiyor") : (kl ? "Kayıtlı önemli etkileşim yok" : "Bu ilaçlar arasında bilinen önemli bir sorun yok")) + '</h3><p class="ozet">' + (ids.length ? "Seçili: " + esc(ids.map((i) => MAP[i].ad).join(", ")) : "Soldan ilaç seçin ya da “İlaçlarımı getir”e dokunun.") + "</p>";
-  h += c.map(([a, b, sv, ne, yap]) => '<div class="icard"><div class="bas"><span class="sv sv' + sv + '">' + SV[sv] + "</span><b>" + esc(MAP[a].ad) + " + " + esc(MAP[b].ad) + "</b></div>" +
-    (kl ? '<p class="ne">' + esc(ne) + "</p><p><b>Öneri:</b> " + esc(yap) + "</p>" : "<p>" + SADE[sv] + '</p><details><summary>Ayrıntı</summary><p>' + esc(ne) + " " + esc(yap) + "</p></details>") + "</div>").join("");
-  if (y65 && ids.length) {
-    const be = V.beers.filter((r, n) => (BEERS_ID[n] || []).some((i) => ids.includes(i))), beIds = ids.filter((i) => BEERS_ID.some((l, n) => l.includes(i) && V.beers[n]));
-    h += kl ? '<div class="icard"><div class="bas"><span class="sv" style="background:var(--och);color:#0f1722">65+</span><b>Yaşlı hastada dikkat</b></div>' + ul(ids.map((i) => MAP[i].ad + ": " + MAP[i].yasli)) + (be.length ? "<p><b>Beers 2023 ile eşleşen:</b> " + esc(be.map((x) => x[0]).join("; ")) + "</p>" : "") + "</div>"
-      : '<div class="icard"><div class="bas"><span class="sv" style="background:var(--och);color:#0f1722">65+</span><b>Yaşınız için</b></div>' + (beIds.length ? "<p><b>" + esc(beIds.map((i) => MAP[i].ad).join(", ")) + "</b> için 65 yaş üstünde ek dikkat önerilir. Bir sonraki kontrolünüzde hekiminize “Bu ilaç benim yaşım için uygun mu?” diye sorun. Kendiliğinizden bırakmayın.</p>" : "<p>Seçtiğiniz ilaçlarda yaşa özel ek bir uyarı yok.</p>") + "<p>Baş dönmesi, dengesizlik ya da düşme olursa hekiminize mutlaka söyleyin.</p></div>";
-  }
-  if (ids.length) h += '<div class="act"><button class="btn a" type="button" id="foyAc">' + (kl ? "Hasta eğitim föyü oluştur" : "İlaç listemi yazdır") + "</button></div>";
-  h += '<div class="leg"><span><span class="sv sv3">Ciddi</span> ' + SVA[3] + '</span><span><span class="sv sv2">Önemli</span> ' + SVA[2] + '</span><span><span class="sv sv1">Hafif</span> ' + SVA[1] + '</span></div><p class="kay">' + (kl ? "Bu liste sitedeki ilaçlar arasındaki seçilmiş, klinik olarak önemli etkileşimleri içerir; eksiksiz bir etkileşim veri tabanı değildir." : "Burada olmayan bir sorun da olabilir. Yeni bir ilaç, bitkisel ürün ya da takviye başlamadan önce eczacınıza sorun.") + "</p>";
-  $("#sonuc").innerHTML = h;
-}
-$("#secler").addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (!b) return; const i = b.dataset.s; secim.has(i) ? secim.delete(i) : secim.add(i); secimKaydet(); kontrolCiz(); monoCiz(); });
-$("#listem").addEventListener("click", () => { listemIds().forEach((i) => secim.add(i)); secimKaydet(); kontrolCiz(); monoCiz(); });
-$("#temizle").addEventListener("click", () => { const eski = [...secim]; secim.clear(); secimKaydet(); kontrolCiz(); monoCiz(); toast("Seçim temizlendi.", () => { eski.forEach((i) => secim.add(i)); secimKaydet(); kontrolCiz(); monoCiz(); }); });
-$("#y65").addEventListener("change", (e) => { y65 = e.target.checked; store.set("hea-65", y65); kontrolCiz(); });
-$("#sonuc").addEventListener("click", (e) => { if (e.target.closest("#foyAc")) foyAc(); });
-
-/* föy */
-let foyOnce = null;
-function foyCiz() {
-  const ids = [...secim].filter((i) => MAP[i]), c = ciftler(ids).filter((x) => x[2] >= 2), ad = $("#foy-ad").value.trim();
-  const tarih = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
-  let h = "<h2>İlaçlarım</h2><div class=\"fm\"><span>" + (ad ? esc(ad) : "Adı soyadı: ......................................") + "</span><span>" + tarih + "</span></div>";
-  ids.forEach((i) => {
-    const m = MAP[i], saatler = al.filter((a) => (ilacBul(a.ad) || {}).id === i).map((a) => a.saat);
-    h += "<section><h3>" + esc(m.ad) + "<small>" + esc(m.grup) + (saatler.length ? " · Saat: " + saatler.join(", ") : "") + "</small></h3><h4>Ne işe yarar</h4><p>" + esc(m.ne) + "</p><h4>Nasıl alınır</h4><p>" + esc(m.nasil) + "</p><h4>Dikkat edin</h4>" + ul(m.dikkat) + "<h4>Beklemeden başvurun</h4>" + ul(m.basvur) + "</section>";
-  });
-  if (c.length) h += "<section><h3>Birlikte kullanırken</h3><p>Aşağıdaki ilaçları birlikte kullanıyorsunuz. Hekiminiz bunu biliyor olabilir; yine de kendiliğinizden bırakmayın, eklemeyin ve kontrollerinizi aksatmayın.</p>" + ul(c.map(([a, b]) => MAP[a].ad + " ile " + MAP[b].ad)) + "</section>";
-  h += '<section class="f-tb"><h3>Kendinizi sınayın</h3><p>Aşağıdakileri hemşirenize ya da eczacınıza kendi sözlerinizle anlatabiliyor musunuz?</p>' + ul(["Her ilacımın ne için olduğunu söyleyebiliyorum.", "Hangi saatte ve nasıl alacağımı biliyorum.", "Bir dozu unutursam ne yapacağımı biliyorum (iki dozu birden almam).", "Hangi belirtide beklemeden başvuracağımı biliyorum."]) + "</section>";
-  h += '<div class="f-acil"><b>Acil durumda 112.</b> İlacı yanlışlıkla fazla aldıysanız 114 Ulusal Zehir Danışma Merkezi.</div><p class="alt-n">Bu föy bilgilendirme amaçlıdır ve doz bilgisi içermez. Dozunuz için reçetenize, hekiminize ve eczacınıza başvurun. Hazırlayan: Hasta Eğitim Asistanı.</p>';
-  $("#foy-ic").innerHTML = h;
-}
-function foyAc() { foyOnce = document.activeElement; foyCiz(); $("#foy").hidden = false; document.body.style.overflow = "hidden"; $("#foy-ad").focus(); }
-function foyKapat() { $("#foy").hidden = true; document.body.style.overflow = ""; if (foyOnce) foyOnce.focus(); }
-$("#foy-ad").addEventListener("input", foyCiz);
-$("#foy-kapat").addEventListener("click", foyKapat);
-$("#foy").addEventListener("click", (e) => { if (e.target.id === "foy") foyKapat(); });
-$("#foy-yaz").addEventListener("click", () => { document.body.classList.add("yazdir"); try { window.print(); } catch (e) { toast("Yazdırma açılamadı; tarayıcı menüsünden yazdırabilirsiniz."); } setTimeout(() => document.body.classList.remove("yazdir"), 500); });
-addEventListener("afterprint", () => document.body.classList.remove("yazdir"));
-
-/* konular, Beers, kaynaklar */
-const KGRUP = [...new Set(V.konular.map((k) => k.grup))];
-$("#kgrid").innerHTML = KGRUP.map((g) => "<h3>" + esc(g) + "</h3>" + V.konular.filter((k) => k.grup === g).map((k) => '<details class="konu" id="k-' + k.id + '"><summary><b>' + esc(k.ad) + "</b><span>" + esc(k.ozet) + '</span></summary><div class="ic"><div><h4>Sade</h4>' + ul(k.hasta) + '</div><div class="klinik"><h4>Ayrıntılı</h4>' + ul(k.klinik) + '</div><p class="kay">Kaynak: ' + esc(k.kaynak) + "</p></div></details>").join("")).join("");
-$("#beers").innerHTML = V.beers.map((r) => "<tr>" + r.map((x) => "<td>" + esc(x) + "</td>").join("") + "</tr>").join("");
+/* kaynaklar */
 $("#kayn").innerHTML = V.kaynaklar.map((k) => "<li>" + esc(k) + "</li>").join("");
 
 /* asistan */
@@ -1146,7 +1017,7 @@ function adBul(s) {
   s = s.replace(/[?!.,']/g, " ").replace(/\s+/g, " ").trim();
   return s ? s.charAt(0).toLocaleUpperCase("tr-TR") + s.slice(1) : "İlaç";
 }
-const lnk = (id, m) => '<button type="button" class="lnk" data-ac="' + id + '"' + (m ? ' data-am="' + m + '"' : "") + ">" + (m === "klinik" ? "Ayrıntıları aç" : "İlaç sayfasını aç") + "</button>";
+const lnk = (id) => '<button type="button" class="lnk" data-ac="' + id + '">İlaç sayfasını aç</button>';
 function yanit(q) {
   const t = norm(q);
   if (var_(t, KRIZ)) return ["acil", "<p><b>Şu an kendinizi güvende hissetmiyorsanız hemen 112'yi arayın.</b> Yalnız kalmayın; güvendiğiniz birine şimdi haber verin.</p><p>Size zarar verebilecek bilgiyi veremem; ama yalnız değilsiniz ve yardım almak mümkün. Bir ilacı fazla aldıysanız <b>114 Ulusal Zehir Danışma Merkezi</b>'ni de hemen arayın.</p>", "Güvenlik ilkesi"];
@@ -1159,18 +1030,13 @@ function yanit(q) {
     const a = alarmEkle(ad, s, "");
     return ["ai", "<p><b>Alarm kuruldu.</b> Her gün saat <b>" + s + "</b> için “" + esc(a.ad) + "”. Kadranda ve günün ilaçlarında görebilirsiniz.</p>", "Hatırlatıcı"];
   }
-  if (var_(t, KACIRDIM)) { const m = ilacBul(t); return ["ai", "<p>Kaçırılan dozda ne yapılacağı ilaca göre değişir; kullanma talimatına bakın ya da eczacınıza sorun.</p><p><b>Unutulan dozu telafi etmek için iki dozu birden almayın.</b></p>" + (m ? "<p>" + esc(m.ad) + ": " + esc(m.nasil) + "</p>" : ""), "İlaçları doğru kullanma"]; }
+  if (var_(t, KACIRDIM)) return ["ai", "<p>Bir dozu kaçırdığınızda ne yapacağınız ilaca ve size göre değişir. <b>Doktorunuza ya da eczacınıza danışın</b>; kutudan çıkan kullanma talimatına da bakabilirsiniz.</p>", "Doktorunuza danışın"];
   if (var_(t, DOZ)) return ["ai", "<p>Doz konusunda öneri veremem; hekiminize ya da eczacınıza danışın. İlacı kendiliğinizden artırmayın, azaltmayın ya da bırakmayın.</p>", "Yayın ilkesi: doz yok"];
   const ms = ilaclarBul(t);
-  if (ms.length >= 2) {
-    const c = ciftler(ms.map((m) => m.id)), adlar = ms.map((m) => m.ad).join(", ");
-    if (!c.length) return ["ai", "<p>" + esc(adlar) + " arasında bu sitede kayıtlı önemli bir etkileşim yok. Yine de birlikte kullanacaksanız eczacınıza sorun; tam liste ilacın kullanma talimatındadır.</p>", "Etkileşim kontrolü"];
-    return ["ai", c.map(([a, b, sv, ne]) => "<p><b>" + esc(MAP[a].ad) + " + " + esc(MAP[b].ad) + ": " + (sv === 3 ? "ciddi etkileşim." : sv === 2 ? "önemli etkileşim." : "hafif etkileşim.") + "</b> " + esc(ne) + "</p>").join("") + "<p>Kendiliğinizden ilaç bırakmayın ya da eklemeyin; hekiminize ya da eczacınıza danışın.</p>", "Etkileşim kontrolü"];
-  }
-  if (ms.length === 1) { const m = ms[0]; return ["ai", "<p><b>" + esc(m.ad) + "</b> · " + esc(m.grup) + "</p><p>" + esc(m.ne) + "</p><p><b>Nasıl alınır:</b> " + esc(m.nasil) + "</p><p><b>Dikkat:</b></p>" + ul(m.dikkat) + "<p><b>Beklemeden başvurun:</b></p>" + ul(m.basvur) + lnk(m.id, mod === "klinik" ? "klinik" : ""), "İlaç rehberi · Kendi ilacınız için kullanma talimatı ve eczacınız"]; }
-  for (const [id, ks] of Object.entries(KONU_K)) if (var_(t, ks)) { const k = V.konular.find((x) => x.id === id); return ["ai", "<p><b>" + esc(k.ad) + "</b></p><p>" + esc(k.ozet) + "</p>" + ul(k.hasta) + '<button type="button" class="lnk" data-konu="' + k.id + '">Konuyu aç</button>', "Konu: " + k.ad]; }
+  if (ms.length >= 2 || /(birlikte|beraber|ayni anda|etkiles|karisir|yaninda)/.test(t)) return ["ai", "<p>İlaçların birlikte kullanılması kişiye ve hastalığa göre değişir; doktorunuz bazen ilaçları bilerek birlikte verir. Bu yüzden bu konuda bilgi veremem. <b>Doktorunuza ya da eczacınıza danışın.</b></p>", "Doktorunuza danışın"];
+  if (ms.length === 1) { const m = ms[0]; return ["ai", "<p><b>" + esc(m.ad) + "</b> · " + esc(m.grup) + "</p><p>" + esc(m.ne) + "</p><p>Nasıl ve ne zaman kullanacağınızı doktorunuza danışın.</p>" + lnk(m.id), "İlaç bilgisi · Doktorunuza danışarak kullanın"]; }
   if (var_(t, BELIRTI)) return ["ai", "<p>Belirtiden hastalık çıkaramam. <b>Ani başladıysa, şiddetliyse ya da kötüleşiyorsa 112'yi arayın.</b> Hafif ve geçen bir durumsa hekiminize ya da eczacınıza danışın.</p>", "Yayın ilkesi: tanı yok"];
-  return ["ai", "<p>Bu konuda sitede bilgi yok. Hekiminize ya da eczacınıza danışabilirsiniz.</p><p>Bir etken madde adı (ör. amlodipin, varfarin) ya da tansiyon ölçümü, şeker düşmesi, ilaç saklama gibi bir konu yazabilirsiniz.</p>"];
+  return ["ai", "<p>Bu konuda sitede bilgi yok. Hekiminize ya da eczacınıza danışabilirsiniz.</p><p>Bir ilacın adını (ör. amlodipin, metformin) yazabilir ya da “saat 9\'da hatırlat” diyebilirsiniz.</p>"];
 }
 function sor(q) {
   q = q.trim().slice(0, 300); if (!q) return;
@@ -1182,8 +1048,7 @@ function sor(q) {
 $("#ask").addEventListener("submit", (e) => { e.preventDefault(); sor($("#soru").value); $("#soru").value = ""; });
 $("#topics").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) sor(b.textContent); });
 $("#chat").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-ac]"); if (b) { ac(b.dataset.ac, true, b.dataset.am || null); return; }
-  const k = e.target.closest("[data-konu]"); if (k) { const d = $("#k-" + k.dataset.konu); d.open = true; d.scrollIntoView({ block: "start" }); }
+  const b = e.target.closest("[data-ac]"); if (b) ac(b.dataset.ac, true);
 });
 
 /* çalma */
@@ -1198,7 +1063,7 @@ function cal(a) {
 const kapat = () => { $("#ring").hidden = true; aktif = null; };
 $("#r-ok").addEventListener("click", () => { if (aktif) { aktif.alindi = bugun(); aktif.ert = 0; kaydet(); ciz(); } kapat(); });
 $("#r-ert").addEventListener("click", () => { if (aktif) { aktif.ert = Date.now() + 600000; kaydet(); } kapat(); });
-document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!$("#ring").hidden) $("#r-ert").click(); else if (!$("#foy").hidden) foyKapat(); });
+document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!$("#ring").hidden) $("#r-ert").click(); });
 function kontrol() {
   const g = bugun(), s = simdi(), n = Date.now();
   for (const a of al) {
@@ -1219,7 +1084,7 @@ document.addEventListener("pointerdown", () => { try { ses = ses || new (window.
 const rv = document.querySelectorAll(".rv");
 if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("gor"); io.unobserve(x.target); } }), { threshold: .12 }); rv.forEach((x) => io.observe(x)); } else rv.forEach((x) => x.classList.add("gor"));
 
-ciz(); rlistCiz(); kontrolCiz(); monoCiz();
+ciz(); rlistCiz(); monoCiz();
 
 /* ===== hareket katmanı ===== */
 (() => {

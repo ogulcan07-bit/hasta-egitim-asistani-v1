@@ -1,11 +1,12 @@
 # Hasta Eğitim Asistanı v1
 
-İlaçlarınızı saatinde ve anlayarak almanız için ücretsiz bir yardımcı site.
+İlaçlarınızı saatinde almanız için ücretsiz bir yardımcı site.
 
 - **İlaç hatırlatıcı:** İlacınızın adını ve saatini yazın, site size hatırlatsın.
-- **Sade ilaç bilgisi:** Her ilacın ne işe yaradığı, nasıl alındığı, neye dikkat edileceği.
-- **Birlikte kullanım kontrolü:** İki ilacın birlikte kullanımında dikkat edilecekler.
-- **Sağlık konuları ve asistan:** Tansiyon, şeker, ilaç saklama gibi konularda sade açıklamalar.
+- **Kısa ilaç bilgisi:** Her ilacın yalnızca ne için kullanıldığı kısaca yazar.
+- **Asistan:** "Saat 9'da hatırlat" derseniz alarm kurar; ilaç adını yazarsanız ne için kullanıldığını söyler.
+
+Bir hekimin görüşüyle sadeleştirildi: site "şununla birlikte almayın, şundan kaçının" gibi kişiye ve hastalığa göre değişen bilgiler vermez. İlaçlarınızı her zaman doktorunuza danışarak kullanın.
 
 ## Güvenlik ve gizlilik
 - Üyelik, çerez, reklam ya da ziyaretçi sayacı yoktur. Girilen bilgiler yalnızca kullanıcının kendi tarayıcısında kalır.
