@@ -31,8 +31,8 @@ Asistan, soruyu yanıtlamadan önce şu kontrollerden geçirir (sıra önemlidir
 - **Diğer başlıklar** (`_headers` dosyası): `nosniff`, `no-referrer`, kamera / mikrofon / konum izni kapalı, HTTPS zorunlu (HSTS).
 
 ## 4. Yayına koyarken
-- Yalnızca site dosyaları yayınlanmalıdır: `index.html`, `veri.js`, `zemin.js`, `logo.svg`, `_headers`, `fonts/` klasörü, `Tanitim_videosu.mp4`, `tanitim-kapak.jpg`, `Short1_Evde_ilac_hatasi.mp4`.
-- `video2/`, `short1/`, `video/` klasörleri, `.py` betikleri ve `.wav` ses dosyaları **yayınlanmamalıdır** (yapım dosyalarıdır, gereksiz yer kaplar).
+- Yalnızca site dosyaları yayınlanmalıdır: `index.html`, `veri.js`, `zemin.js`, `logo.svg`, `_headers`, `fonts/` klasörü, `Tanitim_videosu.mp4`, `tanitim-kapak.jpg`, `Short1_Evde_ilac_hatasi.mp4`, `kisa-kapak.jpg`.
+- `video2/`, `short1/`, `video/`, `fragman/` klasörleri, Instagram fragmanı (`Fragman_*.mp4`, yalnızca sosyal medya için), `.py` betikleri ve `.wav` ses dosyaları **yayınlanmamalıdır** (yapım dosyalarıdır, gereksiz yer kaplar).
 - Site mutlaka **HTTPS** ile yayınlanmalıdır.
 
 ## 5. Bir sorun bildirilirse
@@ -50,7 +50,7 @@ Bu liste avukat görüşü değildir; yayından önce bir hukukçuya okutulması
 | Kötüye kullanım koruması | Var | Asistanda kriz ve zarar filtreleri (bölüm 1). |
 | 5651 sayılı kanun, iletişim bilgisi | **EKSİK** | Yayında, içerik sağlayıcının ulaşılabilir bir iletişim adresi (e-posta) sitede yazmalı. |
 | Yazı tipleri | Uygun | Sitenin içinde (`fonts/`), Google'a bağlantı yok. Lisans SIL OFL 1.1, lisans dosyaları `fonts/` içinde. |
-| Video seslendirmesi (Microsoft Edge TTS) | **Kontrol et** | Ücretsiz okuma servisi; ticari/kamusal yayın izni belirsiz. Ticari kullanımda lisanslı TTS ya da gerçek seslendirme tercih edilmeli. |
+| Video seslendirmesi (Microsoft Edge TTS) | **Kontrol et** | Ücretsiz okuma servisi; ticari/kamusal yayın izni belirsiz. Ticari kullanımda lisanslı TTS ya da gerçek seslendirme tercih edilmeli. Instagram fragmanında seslendirme yoktur, yalnızca koddan üretilen müzik vardır. |
 | Müzik, görseller, yazı tipleri | Uygun | Müzik ve görseller sıfırdan üretildi; yazı tipleri açık lisanslı (OFL). |
 | Örnek veriler | Uygun | Gerçek kişilere ait değil (altbilgide yazıyor). |
 | HTTPS ve güvenlik başlıkları | Hazır | `_headers` dosyası; barındırma HTTPS olmalı. |
