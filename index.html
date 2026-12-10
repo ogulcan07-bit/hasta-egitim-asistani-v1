@@ -14,8 +14,8 @@ if (window.top !== window.self) { try { window.top.location.replace(window.self.
 <meta name="description" content="İlaçlarınızı saatinde alın. Ücretsiz ilaç hatırlatıcı; ilacın ne için kullanıldığını kısaca anlatır. İlaçlarınızı doktorunuza danışarak kullanın.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <!-- yazı tipleri sitenin kendi içinde (fonts/): ziyaretçi bilgisi Google'a gitmez. Lisans: SIL OFL 1.1 (fonts/OFL-*.txt) -->
-<link rel="preload" href="fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f4ef,#0d1117);--paper:light-dark(#ffffff,#141a22);--sur:light-dark(#eeebe3,#111720);
@@ -23,7 +23,7 @@ if (window.top !== window.self) { try { window.top.location.replace(window.self.
 --acc:light-dark(#0b6b5d,#5cc9b3);--accy:light-dark(#e3f0ec,#16302b);--och:#e0b25a;--red:#c62d22;
 --s3:light-dark(#a3261c,#ff8a80);--s2:light-dark(#94520c,#f0b46b);--s1:light-dark(#46566c,#a9b6c8);
 --night:#0f1722;
---d:"Fraunces",Georgia,serif;--f:"Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif}
+--d:"Manrope","Segoe UI",system-ui,sans-serif;--f:"Manrope","Segoe UI",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html{font-size:100%;scroll-padding-top:76px;overflow-x:clip;scroll-behavior:smooth}
 html.buyuk{font-size:118%}
@@ -527,6 +527,7 @@ html.hz .bel-s.gor>:nth-child(2){transition-delay:.09s}html.hz .bel-s.gor>:nth-c
 html.hz .bel .ey::before,html.hz .bel-s .ey::before{transform:scaleX(0);transform-origin:0 50%;transition:transform .8s .25s cubic-bezier(.65,0,.35,1)}
 html.hz .gor .ey::before{transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv,html.hz .bel,html.hz .bel-s>*{opacity:1!important;transform:none!important}#ilerle{display:none}.zemin{opacity:1!important}}
+h1,h2{font-weight:700;letter-spacing:-.025em}.brand{font-weight:800}
 </style>
 <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("hea-acilis"))document.documentElement.classList.add("intro")}catch(e){document.documentElement.classList.add("intro")}</script>
 </head>
@@ -947,8 +948,8 @@ function gok() {
   const ad = sir.a ? (sir.a.ad.length > 16 ? sir.a.ad.slice(0, 15) + "…" : sir.a.ad) : "";
   const fs = Math.max(30, S * .1);
   s += '<text x="' + c + '" y="' + f(c - fs * .95) + '" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="2" fill="#7fd6c3">' + sir.ust + "</text>";
-  if (sir.a) s += '<text class="orta-saat" x="' + c + '" y="' + f(c + fs * .25) + '" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="500" font-size="' + f(fs) + '" fill="#fff" style="font-variant-numeric:tabular-nums">' + esc(sir.a.saat) + '</text><text x="' + c + '" y="' + f(c + fs * .25 + 26) + '" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">' + esc(ad) + "</text>";
-  else s += '<text x="' + c + '" y="' + f(c + 8) + '" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="500" font-size="' + f(fs * .6) + '" fill="#fff">' + (al.length ? "Tamam" : "Boş") + "</text>";
+  if (sir.a) s += '<text class="orta-saat" x="' + c + '" y="' + f(c + fs * .25) + '" text-anchor="middle" font-family="Manrope,Segoe UI,sans-serif" font-weight="500" font-size="' + f(fs) + '" fill="#fff" style="font-variant-numeric:tabular-nums">' + esc(sir.a.saat) + '</text><text x="' + c + '" y="' + f(c + fs * .25 + 26) + '" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">' + esc(ad) + "</text>";
+  else s += '<text x="' + c + '" y="' + f(c + 8) + '" text-anchor="middle" font-family="Manrope,Segoe UI,sans-serif" font-weight="500" font-size="' + f(fs * .6) + '" fill="#fff">' + (al.length ? "Tamam" : "Boş") + "</text>";
   s += '<text x="' + c + '" y="' + f(sir.a ? c + fs * .25 + 50 : c + 34) + '" text-anchor="middle" font-size="13.5" font-weight="600" fill="#fff" fill-opacity=".6">' + sir.alt + "</text>";
   dsvg.innerHTML = s;
   // açılış hareketleri yalnızca ilk çizimde (kadran her dakika yeniden çizilir)
