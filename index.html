@@ -696,10 +696,10 @@ h1,h2{font-weight:700;letter-spacing:-.025em}.brand{font-weight:800}
     <p class="ey">Video</p>
     <h2>Kısa anlatım.</h2>
     <div class="frag" id="fragK">
-      <video id="frag" muted loop playsinline preload="none" disablepictureinpicture aria-label="Hasta Eğitim Asistanı tanıtım videosu"></video>
+      <video id="frag" muted autoplay loop playsinline preload="metadata" disablepictureinpicture aria-label="Hasta Eğitim Asistanı tanıtım videosu"></video>
       <div class="frag-k">
         <button type="button" id="fragDur" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>Durdur</span></button>
-        <button type="button" id="fragSes" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="ses-x" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="ses-d" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sesi aç</span></button>
+        <button type="button" id="fragSes" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="ses-x" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="ses-d" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Müziği aç</span></button>
       </div>
     </div>
   </div>
@@ -1140,17 +1140,16 @@ try { izin.hidden = !("Notification" in window) || Notification.permission !== "
 izin.addEventListener("click", () => { bip(); try { Notification.requestPermission().then((p) => { izin.hidden = p !== "default"; }); } catch (e) { izin.hidden = true; } });
 document.addEventListener("pointerdown", () => { try { ses = ses || new (window.AudioContext || window.webkitAudioContext)(); ses.resume && ses.resume(); } catch (e) {} }, { once: true });
 
-/* video: sessiz başlar, sürekli döner; telefonda dikey kısa video, bilgisayarda yatay tanıtım videosu. İsteyen sesi açar. */
+/* video: kendiliğinden, sessiz başlar ve sürekli döner (konuşma yok: altyazı + sakin fon müziği); telefonda dikey kısa video, bilgisayarda yatay tanıtım videosu. İsteyen müziği açar. */
 {
   const fv = $("#frag"), fk = $("#fragK"), dur = $("#fragDur"), sesB = $("#fragSes");
   const dar = matchMedia("(orientation: portrait), (max-width: 760px)");
-  const azH = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let gorunur = false, elleDurdu = azH;
+  let gorunur = false, elleDurdu = false;
   const durum = () => {
     const oy = !fv.paused; dur.setAttribute("aria-pressed", String(!oy));
     dur.querySelector("span").textContent = oy ? "Durdur" : "Oynat";
     dur.querySelector("svg").innerHTML = oy ? '<path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>' : '<path d="M7 4.5v15l13-7.5z" fill="currentColor"/>';
-    sesB.setAttribute("aria-pressed", String(!fv.muted)); sesB.querySelector("span").textContent = fv.muted ? "Sesi aç" : "Sesi kapat";
+    sesB.setAttribute("aria-pressed", String(!fv.muted)); sesB.querySelector("span").textContent = fv.muted ? "Müziği aç" : "Müziği kapat";
   };
   const oynat = () => { const p = fv.play(); if (p && p.catch) p.catch(() => {}); };
   const kaynak = () => {
@@ -1165,6 +1164,10 @@ document.addEventListener("pointerdown", () => { try { ses = ses || new (window.
   kaynak();
   dar.addEventListener ? dar.addEventListener("change", kaynak) : dar.addListener(kaynak);
   if ("IntersectionObserver" in window) new IntersectionObserver((es) => es.forEach((x) => { gorunur = x.isIntersecting; if (gorunur && !elleDurdu) oynat(); else if (!gorunur) fv.pause(); }), { threshold: .3 }).observe(fv);
+  /* tarayıcı kendiliğinden oynatmayı engellediyse, ziyaretçinin ilk dokunuşunda/kaydırmasında yeniden dene */
+  const ilkDokunus = () => { if (fv.paused && !elleDurdu && gorunur) oynat(); };
+  ["pointerdown", "touchstart", "keydown", "scroll"].forEach((e) => addEventListener(e, ilkDokunus, { passive: true }));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && gorunur && !elleDurdu) oynat(); });
   dur.addEventListener("click", () => { if (fv.paused) { elleDurdu = false; oynat(); } else { elleDurdu = true; fv.pause(); } });
   sesB.addEventListener("click", () => { fv.muted = !fv.muted; if (!fv.muted && fv.paused) { elleDurdu = false; oynat(); } durum(); });
   ["play", "pause", "volumechange"].forEach((e) => fv.addEventListener(e, durum));
