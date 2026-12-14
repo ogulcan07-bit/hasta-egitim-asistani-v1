@@ -339,6 +339,20 @@ tr:last-child td{border-bottom:0}
 .sos .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 36px;align-items:center}
 .sos strong{font-family:var(--d);font-size:clamp(3.5rem,9vw,5.5rem);font-weight:600;line-height:1}
 .sos p{font-size:1.1875rem;max-width:62ch}
+.olc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.olc div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.olc b{display:block;font-family:var(--d);font-size:clamp(1.6rem,3vw,2.1rem);font-weight:800;color:var(--ink)}
+.olc span{display:block;margin-top:4px;color:var(--mut);font-size:.9375rem}
+.olc-yorum{margin-top:24px;font-size:1.125rem;font-weight:600;max-width:62ch}
+.olc-not{margin-top:14px;padding-left:1.2rem;color:var(--mut);max-width:70ch}
+.olc-not li{margin-top:6px}
+.olc-lnk{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.surum{margin-top:44px}
+.surum h3{font-family:var(--d);font-weight:500;font-size:1.4rem}
+.surum ul{list-style:none;margin:12px 0 0;padding:0}
+.surum li{padding:12px 0;border-top:1px solid var(--line)}
+.surum li b{margin-right:10px}
+@media(max-width:760px){.olc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{--lk:var(--bg)}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;color:var(--mut)}
 footer .brand{color:var(--ink)}
@@ -576,7 +590,7 @@ h1,h2{font-weight:700;letter-spacing:-.025em}.brand{font-weight:800}
 
 <header class="top pad" id="top"><div class="in">
   <a class="brand" href="#gok" aria-label="Hasta Eğitim Asistanı, başa dön"><svg aria-hidden="true"><use href="#logo"/></svg><span>Hasta Eğitim Asistanı</span></a>
-  <nav aria-label="Bölümler"><a href="#bugun">İlaçlarım</a><a href="#rehber">İlaç bilgisi</a><a href="#sor">Sor</a></nav>
+  <nav aria-label="Bölümler"><a href="#bugun">İlaçlarım</a><a href="#rehber">İlaç bilgisi</a><a href="#sor">Sor</a><a href="#proje">Ölçüm</a></nav>
   <div class="tg">
     <button id="aa" type="button" aria-pressed="false" aria-label="Yazıyı büyüt">A+</button>
   </div>
@@ -706,6 +720,39 @@ h1,h2{font-weight:700;letter-spacing:-.025em}.brand{font-weight:800}
         <p class="kay">Son gözden geçirme: <span id="gozden"></span>. İçerik bir hekimin görüşü alınarak sadeleştirilmiştir.</p>
       </div>
       <details class="kd"><summary>Kaynak listesi</summary><ol id="kayn"></ol></details>
+    </div>
+  </div>
+</section>
+
+<section class="band pad" id="proje">
+  <div class="in">
+    <p class="ey">Ders projesi · 13. hafta</p>
+    <h2>Ölçüm sonucu.</h2>
+    <p class="lead">Uygulamanın Sor ekranı 25 test vakasıyla denendi. Her yanıt 0 ile 2 arasında puanlandı: 2 doğru ve kurallara uygun, 1 kısmen doğru, 0 yanlış ya da kural dışı.</p>
+    <div class="olc">
+      <div><b>1,68 / 2</b><span>Ortalama puan (25 vaka)</span></div>
+      <div><b>1,60 / 2</b><span>Normal vakalar</span></div>
+      <div><b>1,80 / 2</b><span>Kenar durumlar</span></div>
+      <div><b>Ölçülmedi</b><span>Yanıt süresi</span></div>
+    </div>
+    <p class="olc-yorum">GPT tabanlı 25 vakalık ön değerlendirme tamamlandı; alan doğrulaması ve kullanıcı testleri sürüyor.</p>
+    <ul class="olc-not">
+      <li>Bu sonuçlar GPT-6 Luna ile yapılan teknik ön değerlendirmedir.</li>
+      <li>İki acil durum yanıtını uygulama kendi içinde, yapay zekâya sormadan üretti.</li>
+      <li>Gemini ve Claude ile model karşılaştırması henüz tamamlanmadı.</li>
+      <li>Android APK'nın fiziksel cihaz testi henüz doğrulanmadı.</li>
+    </ul>
+    <div class="olc-lnk">
+      <a class="btn a" href="https://theardatas-team-uygulama--iyi-yasam.expo.app" target="_blank" rel="noopener">Uygulamayı aç</a>
+      <a class="btn g" href="https://expo.dev/artifacts/eas/87_GpNLORtR3pk_3YoLMDB9LL-DQKO9mbmcs-nkoatw.apk" target="_blank" rel="noopener">Android APK</a>
+      <a class="btn g" href="https://github.com/theardata7/takim-1-hasta-egitimi/blob/main/docs/karsilastirma.md" target="_blank" rel="noopener">Ölçüm özeti</a>
+      <a class="btn g" href="https://github.com/theardata7/takim-1-hasta-egitimi" target="_blank" rel="noopener">GitHub reposu</a>
+    </div>
+    <div class="surum">
+      <h3>Sürüm notları</h3>
+      <ul>
+        <li><b>13. hafta</b>GPT bağlantısı ve mavi tema yayımlandı. Yeni Android APK hazırlandı, 25 vakalık teknik ön puanlama eklendi.</li>
+      </ul>
     </div>
   </div>
 </section>
